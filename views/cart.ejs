@@ -1,0 +1,36 @@
+﻿<%- include("partials/header", { title: t("cart.title") }) %>
+
+<section class="panel">
+  <h1><%= t("cart.heading") %></h1>
+  <% if (cart.items.length === 0) { %>
+  <p><%= t("cart.empty") %> <a href="/"><%= t("nav.home") %></a>.</p>
+  <% } else { %>
+  <div class="cart-list">
+    <% cart.items.forEach((item) => { %>
+    <article class="cart-item">
+      <img src="<%= item.image_url || 'https://picsum.photos/600/400' %>" alt="<%= item.name %>" />
+      <div>
+        <h2><%= item.name %></h2>
+        <p class="muted"><%= t("cart.price") %>: <%= formatCurrency(item.price) %></p>
+        <p><%= t("cart.subtotal") %>: <%= formatCurrency(item.lineTotal) %></p>
+      </div>
+      <form action="/cart/update" method="POST" class="cart-actions">
+        <input type="hidden" name="productId" value="<%= item.productId %>" />
+        <input type="number" name="quantity" min="0" max="<%= item.stock %>" value="<%= item.quantity %>" />
+        <button type="submit"><%= t("cart.update") %></button>
+      </form>
+      <form action="/cart/remove" method="POST">
+        <input type="hidden" name="productId" value="<%= item.productId %>" />
+        <button type="submit" class="danger"><%= t("cart.remove") %></button>
+      </form>
+    </article>
+    <% }) %>
+  </div>
+  <div class="cart-summary">
+    <h3><%= t("cart.total") %>: <%= formatCurrency(cart.total) %></h3>
+    <a href="/checkout" class="btn-primary"><%= t("cart.checkout") %></a>
+  </div>
+  <% } %>
+</section>
+
+<%- include("partials/footer") %>

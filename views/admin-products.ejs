@@ -1,0 +1,40 @@
+﻿<%- include("partials/header", { title: t("admin.products.title") }) %>
+
+<section class="panel">
+  <div class="panel-head">
+    <h1><%= t("admin.products.heading") %></h1>
+    <a href="/admin/products/new" class="btn-primary"><%= t("admin.products.new") %></a>
+  </div>
+  <p class="muted"><%= t("admin.products.totalOrders") %>: <%= orderCount %></p>
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th><%= t("common.id") %></th>
+          <th><%= t("common.name") %></th>
+          <th><%= t("admin.productForm.price") %></th>
+          <th><%= t("admin.productForm.stock") %></th>
+          <th><%= t("admin.products.actions") %></th>
+        </tr>
+      </thead>
+      <tbody>
+        <% products.forEach((product) => { %>
+        <tr>
+          <td><%= product.id %></td>
+          <td><%= product.name %></td>
+          <td><%= formatCurrency(product.price) %></td>
+          <td><%= product.stock %></td>
+          <td class="actions">
+            <a href="/admin/products/<%= product.id %>/edit"><%= t("admin.products.edit") %></a>
+            <form action="/admin/products/<%= product.id %>/delete" method="POST">
+              <button type="submit" class="danger"><%= t("admin.products.delete") %></button>
+            </form>
+          </td>
+        </tr>
+        <% }) %>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<%- include("partials/footer") %>

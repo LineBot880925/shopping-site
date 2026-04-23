@@ -1,0 +1,48 @@
+﻿<%- include("partials/header", { title: t("checkout.title") }) %>
+
+<section class="checkout-grid">
+  <div class="panel">
+    <h1><%= t("checkout.heading") %></h1>
+    <form action="/checkout" method="POST" class="form-grid">
+      <label>
+        <%= t("checkout.recipient") %>
+        <input type="text" name="customerName" required value="<%= user?.name || '' %>" />
+      </label>
+      <label>
+        <%= t("checkout.email") %>
+        <input type="email" name="customerEmail" required value="<%= user?.email || '' %>" />
+      </label>
+      <label>
+        <%= t("checkout.address") %>
+        <textarea name="shippingAddress" rows="4" required></textarea>
+      </label>
+      <label>
+        <%= t("checkout.paymentMethod") %>
+        <select name="paymentMethod">
+          <option value="cod"><%= t("checkout.cod") %></option>
+          <option value="stripe" <%= hasStripe ? "" : "disabled" %>>
+            <%= t("checkout.stripe") %> <%= hasStripe ? "" : t("checkout.stripeDisabled") %>
+          </option>
+        </select>
+      </label>
+      <button type="submit"><%= t("checkout.placeOrder") %></button>
+    </form>
+  </div>
+  <aside class="panel">
+    <h2><%= t("checkout.summary") %></h2>
+    <ul class="summary-list">
+      <% cart.items.forEach((item) => { %>
+      <li>
+        <span><%= item.name %> x <%= item.quantity %></span>
+        <strong><%= formatCurrency(item.lineTotal) %></strong>
+      </li>
+      <% }) %>
+    </ul>
+    <p class="summary-total"><%= t("checkout.total") %>: <%= formatCurrency(cart.total) %></p>
+    <% if (!hasStripe) { %>
+    <p class="muted"><%= t("checkout.stripeHint") %></p>
+    <% } %>
+  </aside>
+</section>
+
+<%- include("partials/footer") %>

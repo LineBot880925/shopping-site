@@ -1,0 +1,34 @@
+﻿    </main>
+    <footer class="site-footer">
+      <div class="container">
+        <p><%= t("footer.copy") %></p>
+      </div>
+    </footer>
+
+    <section id="theme-designer" class="theme-designer" aria-hidden="true">
+      <div class="theme-card">
+        <div class="theme-head">
+          <div>
+            <h3><%= t("theme.title") %></h3>
+            <p><%= t("theme.subtitle") %></p>
+          </div>
+          <button type="button" id="design-close" class="theme-close"><%= t("theme.close") %></button>
+        </div>
+        <div class="theme-grid">
+          <label><%= t("theme.bg") %><input type="color" data-var="--bg" data-default="#f4efe7" /></label>
+          <label><%= t("theme.card") %><input type="color" data-var="--card" data-default="#fffaf3" /></label>
+          <label><%= t("theme.primary") %><input type="color" data-var="--primary" data-default="#df5f1f" /></label>
+          <label><%= t("theme.text") %><input type="color" data-var="--text" data-default="#21201d" /></label>
+          <label><%= t("theme.radius") %><input type="range" min="8" max="28" value="16" data-var="--radius" data-unit="px" data-default="16" /></label>
+          <label><%= t("theme.elevation") %><input type="range" min="4" max="24" value="12" data-var="--elev" data-unit="px" data-default="12" /></label>
+          <label><%= t("theme.fontScale") %><input type="range" min="0.9" max="1.15" step="0.01" value="1" data-var="--font-scale" data-default="1" /></label>
+        </div>
+        <div class="theme-actions">
+          <button type="button" id="theme-save"><%= t("theme.save") %></button>
+          <button type="button" id="theme-reset" class="danger"><%= t("theme.reset") %></button>
+        </div>
+      </div>
+    </section>
+    <script src="/theme-editor.js"></script>
+  </body>
+</html>

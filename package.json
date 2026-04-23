@@ -1,0 +1,25 @@
+{
+  "name": "shopping-site",
+  "version": "1.0.0",
+  "description": "Full shopping website with frontend, cart, checkout, and admin management",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js"
+  },
+  "keywords": [
+    "shop",
+    "ecommerce",
+    "express",
+    "sqlite"
+  ],
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "better-sqlite3": "^11.8.1",
+    "ejs": "^3.1.10",
+    "express": "^4.21.2",
+    "express-session": "^1.18.1",
+    "stripe": "^18.0.0"
+  }
+}

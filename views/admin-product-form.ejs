@@ -1,0 +1,34 @@
+﻿<%- include("partials/header", { title: mode === "create" ? t("admin.productForm.createTitle") : t("admin.productForm.editTitle") }) %>
+
+<section class="panel">
+  <h1><%= mode === "create" ? t("admin.productForm.createTitle") : t("admin.productForm.editTitle") %></h1>
+  <form
+    action="<%= mode === 'create' ? '/admin/products' : `/admin/products/${product.id}` %>"
+    method="POST"
+    class="form-grid"
+  >
+    <label>
+      <%= t("admin.productForm.name") %>
+      <input type="text" name="name" required value="<%= product?.name || '' %>" />
+    </label>
+    <label>
+      <%= t("admin.productForm.description") %>
+      <textarea name="description" rows="3"><%= product?.description || '' %></textarea>
+    </label>
+    <label>
+      <%= t("admin.productForm.price") %>
+      <input type="number" name="price" min="0" step="1" required value="<%= product?.price ?? 0 %>" />
+    </label>
+    <label>
+      <%= t("admin.productForm.stock") %>
+      <input type="number" name="stock" min="0" step="1" required value="<%= product?.stock ?? 0 %>" />
+    </label>
+    <label>
+      <%= t("admin.productForm.imageUrl") %>
+      <input type="url" name="image_url" value="<%= product?.image_url || '' %>" />
+    </label>
+    <button type="submit"><%= mode === "create" ? t("admin.productForm.createBtn") : t("admin.productForm.saveBtn") %></button>
+  </form>
+</section>
+
+<%- include("partials/footer") %>

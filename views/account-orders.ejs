@@ -1,0 +1,38 @@
+﻿<%- include("partials/header", { title: t("account.title") }) %>
+
+<section class="panel">
+  <h1><%= t("account.heading") %></h1>
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th><%= t("order.number") %></th>
+          <th><%= t("admin.orders.total") %></th>
+          <th><%= t("order.paymentMethod") %></th>
+          <th><%= t("order.paymentStatus") %></th>
+          <th><%= t("order.orderStatus") %></th>
+          <th><%= t("order.createdAt") %></th>
+        </tr>
+      </thead>
+      <tbody>
+        <% if (orders.length === 0) { %>
+        <tr>
+          <td colspan="6"><%= t("account.none") %></td>
+        </tr>
+        <% } %>
+        <% orders.forEach((order) => { %>
+        <tr>
+          <td><a href="/order/<%= order.id %>/success">#<%= order.id %></a></td>
+          <td><%= formatCurrency(order.total_amount) %></td>
+          <td><%= t(`payment.${order.payment_method}`) %></td>
+          <td><%= t(`paymentStatus.${order.payment_status}`) %></td>
+          <td><%= t(`status.${order.status}`) %></td>
+          <td><%= order.created_at %></td>
+        </tr>
+        <% }) %>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<%- include("partials/footer") %>

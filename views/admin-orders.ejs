@@ -1,0 +1,53 @@
+﻿<%- include("partials/header", { title: t("admin.orders.title") }) %>
+
+<section class="panel">
+  <h1><%= t("admin.orders.heading") %></h1>
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th><%= t("order.number") %></th>
+          <th><%= t("admin.orders.userId") %></th>
+          <th><%= t("admin.orders.recipient") %></th>
+          <th><%= t("admin.orders.payment") %></th>
+          <th><%= t("admin.orders.total") %></th>
+          <th><%= t("admin.orders.status") %></th>
+          <th><%= t("admin.orders.createdAt") %></th>
+          <th><%= t("admin.orders.updateStatus") %></th>
+        </tr>
+      </thead>
+      <tbody>
+        <% if (orders.length === 0) { %>
+        <tr>
+          <td colspan="8"><%= t("admin.orders.none") %></td>
+        </tr>
+        <% } %>
+        <% orders.forEach((order) => { %>
+        <tr>
+          <td>#<%= order.id %></td>
+          <td><%= order.user_id || "-" %></td>
+          <td><%= order.customer_name %></td>
+          <td><%= t(`payment.${order.payment_method}`) %> / <%= t(`paymentStatus.${order.payment_status}`) %></td>
+          <td><%= formatCurrency(order.total_amount) %></td>
+          <td><%= t(`status.${order.status}`) %></td>
+          <td><%= order.created_at %></td>
+          <td>
+            <form action="/admin/orders/<%= order.id %>/status" method="POST" class="status-form">
+              <select name="status">
+                <% statuses.forEach((status) => { %>
+                <option value="<%= status %>" <%= order.status === status ? "selected" : "" %>>
+                  <%= t(`status.${status}`) %>
+                </option>
+                <% }) %>
+              </select>
+              <button type="submit"><%= t("common.save") %></button>
+            </form>
+          </td>
+        </tr>
+        <% }) %>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<%- include("partials/footer") %>

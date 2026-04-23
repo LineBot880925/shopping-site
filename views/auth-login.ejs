@@ -1,0 +1,19 @@
+﻿<%- include("partials/header", { title: t("auth.login.title") }) %>
+
+<section class="panel auth-panel">
+  <h1><%= t("auth.login.heading") %></h1>
+  <form action="/auth/login" method="POST" class="form-grid">
+    <label>
+      <%= t("common.email") %>
+      <input type="email" name="email" required />
+    </label>
+    <label>
+      <%= t("common.password") %>
+      <input type="password" name="password" required />
+    </label>
+    <button type="submit"><%= t("auth.login.submit") %></button>
+  </form>
+  <p class="muted"><%= t("auth.login.noAccount") %> <a href="/auth/register"><%= t("auth.login.registerHere") %></a></p>
+</section>
+
+<%- include("partials/footer") %>

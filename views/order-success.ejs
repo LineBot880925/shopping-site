@@ -1,0 +1,27 @@
+﻿<%- include("partials/header", { title: t("order.title") }) %>
+
+<section class="panel">
+  <h1><%= t("order.heading") %></h1>
+  <p><%= t("order.number") %>: #<%= order.id %></p>
+  <p><%= t("order.paymentMethod") %>: <%= t(`payment.${order.payment_method}`) %></p>
+  <p><%= t("order.paymentStatus") %>: <%= t(`paymentStatus.${order.payment_status}`) %></p>
+  <p><%= t("order.orderStatus") %>: <%= t(`status.${order.status}`) %></p>
+  <p><%= t("order.recipient") %>: <%= order.customer_name %></p>
+  <p><%= t("common.email") %>: <%= order.customer_email %></p>
+  <p><%= t("order.address") %>: <%= order.shipping_address %></p>
+  <p><%= t("order.createdAt") %>: <%= order.created_at %></p>
+  <hr />
+  <h2><%= t("order.items") %></h2>
+  <ul class="summary-list">
+    <% items.forEach((item) => { %>
+    <li>
+      <span><%= item.product_name %> x <%= item.quantity %></span>
+      <strong><%= formatCurrency(item.line_total) %></strong>
+    </li>
+    <% }) %>
+  </ul>
+  <p class="summary-total"><%= t("order.total") %>: <%= formatCurrency(order.total_amount) %></p>
+  <a href="/account/orders" class="btn-primary"><%= t("order.goMyOrders") %></a>
+</section>
+
+<%- include("partials/footer") %>

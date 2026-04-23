@@ -1,0 +1,35 @@
+﻿<%- include("partials/header", { title: t("home.title") }) %>
+
+<section class="hero">
+  <div>
+    <p class="eyebrow"><%= t("home.heroTag") %></p>
+    <h1><%= t("home.heroTitle") %></h1>
+    <p><%= t("home.heroDesc") %></p>
+  </div>
+</section>
+
+<section class="product-grid">
+  <% if (products.length === 0) { %>
+  <p><%= t("home.noProducts") %></p>
+  <% } %>
+  <% products.forEach((product) => { %>
+  <article class="card">
+    <img src="<%= product.image_url || 'https://picsum.photos/600/400' %>" alt="<%= product.name %>" />
+    <div class="card-body">
+      <h2><%= product.name %></h2>
+      <p class="muted"><%= product.description %></p>
+      <p class="price"><%= formatCurrency(product.price) %></p>
+      <p class="stock"><%= t("home.stock") %>: <%= product.stock %></p>
+      <form method="POST" action="/cart/add" class="add-cart-form">
+        <input type="hidden" name="productId" value="<%= product.id %>" />
+        <input type="number" name="quantity" min="1" max="<%= product.stock %>" value="1" <%= product.stock <= 0 ? "disabled" : "" %> />
+        <button type="submit" <%= product.stock <= 0 ? "disabled" : "" %>>
+          <%= product.stock <= 0 ? t("home.soldOut") : t("home.addToCart") %>
+        </button>
+      </form>
+    </div>
+  </article>
+  <% }) %>
+</section>
+
+<%- include("partials/footer") %>

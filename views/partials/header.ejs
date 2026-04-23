@@ -1,0 +1,50 @@
+﻿<!DOCTYPE html>
+<html lang="<%= lang === "zh" ? "zh-Hant" : "en" %>">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title><%= title %> | <%= t("site.name") %></title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;700&family=Noto+Sans+TC:wght@400;500;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <header class="site-header">
+      <nav class="navbar container">
+        <a href="/" class="brand"><%= t("site.name") %></a>
+        <div class="nav-links">
+          <a href="/"><%= t("nav.home") %></a>
+          <a href="/cart"><%= t("nav.cart") %> (<%= cartCount %>)</a>
+          <% if (currentUser) { %>
+          <a href="/account/orders"><%= t("nav.myOrders") %></a>
+          <span class="user-chip"><%= currentUser.name %></span>
+          <form action="/auth/logout" method="POST" class="inline-form">
+            <button type="submit" class="link-button"><%= t("nav.logout") %></button>
+          </form>
+          <% } else { %>
+          <a href="/auth/login"><%= t("nav.login") %></a>
+          <a href="/auth/register"><%= t("nav.register") %></a>
+          <% } %>
+          <% if (isAdmin) { %>
+          <a href="/admin/products"><%= t("nav.adminProducts") %></a>
+          <a href="/admin/orders"><%= t("nav.adminOrders") %></a>
+          <form action="/admin/logout" method="POST" class="inline-form">
+            <button type="submit" class="link-button"><%= t("nav.adminLogout") %></button>
+          </form>
+          <% } else { %>
+          <a href="/admin/login"><%= t("nav.adminLogin") %></a>
+          <% } %>
+          <a class="lang-pill" href="/lang/zh?redirect=<%= encodeURIComponent(currentPath) %>"><%= t("nav.lang.zh") %></a>
+          <a class="lang-pill" href="/lang/en?redirect=<%= encodeURIComponent(currentPath) %>"><%= t("nav.lang.en") %></a>
+          <button type="button" class="design-open" id="design-open"><%= t("nav.design") %></button>
+        </div>
+      </nav>
+    </header>
+    <main class="container">
+      <% if (flash) { %>
+      <div class="flash <%= flash.type %>"><%= flash.message %></div>
+      <% } %>
